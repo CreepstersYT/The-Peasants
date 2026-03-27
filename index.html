@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>Peasant</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            background: linear-gradient(135deg, #081006, #200000, #1d3d00, #320000);
+            background-size: 400% 400%;
+            animation: bgFade 12s ease infinite;
+        }
+
+        @keyframes bgFade {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(0, 255, 0, 0.14), transparent 30%),
+                radial-gradient(circle at 80% 30%, rgba(255, 0, 0, 0.18), transparent 30%),
+                radial-gradient(circle at 50% 80%, rgba(120, 255, 120, 0.12), transparent 35%);
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.7;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            position: sticky;
+            top: 0;
+            background: rgba(0, 0, 0, 0.38);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 0, 0, 0.25);
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff3b3b;
+            text-shadow: 0 0 8px rgba(255, 0, 0, 0.8), 0 0 18px rgba(0, 255, 0, 0.35);
+            animation: floatSoft 3s ease-in-out infinite;
+        }
+
+        @keyframes floatSoft {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-2px);
+            }
+        }
+
+        .brand img {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 0 18px rgba(255, 0, 0, 0.45);
+        }
+
+        nav button {
+            margin-left: 10px;
+            padding: 11px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            background: linear-gradient(90deg, #2f8f00, #b10000);
+            color: #fff;
+            cursor: pointer;
+            font-weight: bold;
+            letter-spacing: 0.4px;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.22);
+            transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        nav button:hover {
+            transform: translateY(-3px) scale(1.06);
+            box-shadow: 0 0 18px rgba(255, 0, 0, 0.55), 0 0 18px rgba(0, 255, 0, 0.25);
+            filter: brightness(1.12);
+        }
+
+        .hero {
+            max-width: 1050px;
+            margin: 40px auto 20px;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.48);
+            border: 1px solid rgba(0, 255, 0, 0.2);
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 0 0 24px rgba(255, 0, 0, 0.16), 0 0 24px rgba(0, 255, 0, 0.10);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 28px rgba(255, 0, 0, 0.22), 0 0 28px rgba(0, 255, 0, 0.14);
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin-top: 0;
+        }
+
+        h1 {
+            font-size: 52px;
+            line-height: 1;
+            color: #ff2a2a;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.85), 0 0 22px rgba(0, 255, 0, 0.2);
+            animation: titleGlow 2.8s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+
+            0%,
+            100% {
+                text-shadow: 0 0 10px rgba(255, 0, 0, 0.75), 0 0 22px rgba(0, 255, 0, 0.2);
+            }
+
+            50% {
+                text-shadow: 0 0 18px rgba(255, 0, 0, 1), 0 0 28px rgba(0, 255, 0, 0.35);
+            }
+        }
+
+        h2 {
+            color: #8cff4d;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.35), 0 0 10px rgba(255, 0, 0, 0.2);
+        }
+
+        p,
+        li {
+            color: #f4f4f4;
+            text-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+        }
+
+        strong {
+            color: #ff5a5a;
+        }
+
+        .lime {
+            color: #8cff4d;
+        }
+
+        .server-box {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 16px;
+            background: rgba(20, 20, 20, 0.88);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            font-size: 20px;
+            word-break: break-word;
+            color: #9aff5b;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.35);
+        }
+
+        .copy-btn,
+        .discord-btn {
+            display: inline-block;
+            margin-top: 12px;
+            margin-right: 10px;
+            padding: 13px 18px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(90deg, #c00000, #44b000);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.22s ease, box-shadow 0.25s ease, filter 0.25s ease;
+            box-shadow: 0 0 14px rgba(255, 0, 0, 0.25), 0 0 14px rgba(0, 255, 0, 0.12);
+        }
+
+        .copy-btn:hover,
+        .discord-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            filter: brightness(1.14);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.52), 0 0 20px rgba(0, 255, 0, 0.24);
+        }
+
+        .copy-btn:active,
+        .discord-btn:active {
+            transform: scale(0.98);
+        }
+
+        .logo-big {
+            width: 100%;
+            max-width: 360px;
+            display: block;
+            margin: 0 auto;
+            border-radius: 26px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logo-big:hover {
+            transform: scale(1.04) rotate(1deg);
+            box-shadow: 0 0 36px rgba(255, 0, 0, 0.55), 0 0 18px rgba(0, 255, 0, 0.18);
+        }
+
+        .pages {
+            max-width: 1050px;
+            margin: 0 auto 40px;
+            padding: 0 24px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.35s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: #cfcfcf;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(0, 0, 0, 0.28);
+        }
+
+        #copyText {
+            min-height: 24px;
+            color: #8cff4d;
+            font-weight: bold;
+        }
+
+        .member-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .member {
+            background: linear-gradient(90deg, rgba(65, 180, 0, 0.18), rgba(170, 0, 0, 0.18));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 12px;
+            font-weight: bold;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .member:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 0 14px rgba(255, 0, 0, 0.25), 0 0 14px rgba(0, 255, 0, 0.12);
+        }
+
+        @media (max-width: 800px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="glow"></div>
+
+    <header>
+        <div class="brand">
+            <img src="logo.png" alt="TSR Logo">
+            <span>Peasants</span>
+        </div>
+        <nav>
+            <button onclick="showPage('home')">Home</button>
+            <button onclick="showPage('admin')">Admin</button>
+            <button onclick="showPage('owner')">Owner</button>
+            <button onclick="showPage('coder')">Coder</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="card">
+            <h1>6b6t <span class="lime">Minecraft Server</span></h1>
+            <p>A fast lime and red server website with your logo always shown.</p>
+            <div class="server-box" id="serverIp">alt2.6b6t.org</div>
+            <button class="copy-btn" onclick="copyIP()">Copy Minecraft Server IP</button>
+            <a class="discord-btn" href="https://discord.com/channels/1455237080006525003/1476851105919926374"
+                target="_blank">Peasants Discord</a>
+            <p id="copyText"></p>
+        </div>
+        <div class="card">
+            <img class="logo-big" src="logo_big.png" alt="TSR Logo Big">
+        </div>
+    </section>
+
+    <section class="pages">
+        <div id="home" class="page active card">
+            <h2>Home</h2>
+            <p>Welcome to "The Peasants 6b6t Group". Join the server, explore and build.</p>
+            <ul>
+                <li>Always visible "The Peasants" logo</li>
+                <li>Lime + red fading theme</li>
+                <li>Quick buttons for role pages</li>
+                <li>One-click server IP copy</li>
+                <li>Discord button included</li>
+            </ul>
+        </div>
+
+        <div id="admin" class="page card">
+            <h2>Admin Page</h2>
+            <p><strong>Main Admin:</strong> CreepstersYT</p>
+            <p>This page is for admin information, rules, and server controls.</p>
+            <div class="member-list">
+                <div class="member">Admin: CreepstersYT</div>
+            </div>
+        </div>
+
+        <div id="owner" class="page card">
+            <h2>Owner Page</h2>
+            <p><strong>Owner:</strong> technoarabs</p>
+            <p>Main owner section for announcements and important server updates.</p>
+            <div class="member-list">
+                <div class="member">Owner: technoarabs</div>
+            </div>
+        </div>
+
+        <div id="coder" class="page card">
+            <h2>Coder Page</h2>
+            <p><strong>Lead Coder Owner:</strong> CreepstersYT</p>
+            <p>This page is for coding projects, updates, and development notes.</p>
+            <div class="member-list">
+                <div class="member">Coder Owner: CreepstersYT</div>
+                <div class="member">Coder: abner3989</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        Peasants Website • Server IP: alt2.6b6t.org
+    </footer>
+
+    <script>
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        async function copyIP() {
+            const ip = document.getElementById('serverIp').innerText.trim();
+            const text = document.getElementById('copyText');
+
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(ip);
+                } else {
+                    const area = document.createElement('textarea');
+                    area.value = ip;
+                    area.style.position = 'fixed';
+                    area.style.left = '-9999px';
+                    document.body.appendChild(area);
+                    area.focus();
+                    area.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(area);
+                }
+                text.innerText = 'Copied for real: ' + ip;
+            } catch (e) {
+                text.innerText = 'Copy failed. Server IP: ' + ip;
+            }
+        }
+    </script>
+</body>
+
+</html>
